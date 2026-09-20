@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apparel API — Reference Docs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#161A22;
+    --ink-soft:#4B5262;
+    --paper:#FDFCFA;
+    --panel:#FFFFFF;
+    --line:#E7E4DC;
+    --sidebar:#171A24;
+    --sidebar-line:#2A2F3D;
+    --sidebar-text:#9EA4B5;
+    --sidebar-text-dim:#666D80;
+    --sidebar-active:#FFFFFF;
+    --denim:#3A4E8C;
+    --denim-dim:#EDF0FA;
+    --mustard:#D89B2E;
+    --mustard-dim:#FBF1DD;
+    --get:#1E7F6B;
+    --get-bg:#E4F3EF;
+    --post:#3A6B3E;
+    --post-bg:#E6F3E6;
+    --put:#9A6A15;
+    --put-bg:#FBF0DA;
+    --delete:#A23A34;
+    --delete-bg:#FAE7E5;
+    --pub:#2A6C8C;
+    --pub-bg:#E4F1F7;
+    --priv:#5B4A96;
+    --priv-bg:#EEE9F8;
+    --admin:#A2382E;
+    --admin-bg:#FAE6E3;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    line-height:1.6;
+  }
+  code, .mono, .path, pre{
+    font-family:'IBM Plex Mono', monospace;
+  }
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk', sans-serif;
+    letter-spacing:-0.01em;
+    margin:0 0 6px 0;
+  }
+  a{color:inherit;}
+
+  /* ---------- Layout ---------- */
+  .shell{
+    display:grid;
+    grid-template-columns:290px 1fr;
+    min-height:100vh;
+  }
+  .sidebar{
+    background:var(--sidebar);
+    color:var(--sidebar-text);
+    position:sticky;
+    top:0;
+    height:100vh;
+    overflow-y:auto;
+    padding:26px 0 60px;
+    border-right:1px solid var(--sidebar-line);
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:0 22px 20px;
+    border-bottom:1px solid var(--sidebar-line);
+    margin-bottom:18px;
+  }
+  .brand-tag{
+    width:30px;height:30px;flex:none;
+    border-radius:7px;
+    background:linear-gradient(135deg,var(--mustard),var(--denim));
+    position:relative;
+  }
+  .brand-tag::after{
+    content:"";
+    position:absolute;top:6px;left:6px;
+    width:5px;height:5px;border-radius:50%;
+    background:var(--sidebar);
+  }
+  .brand-name{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    color:#fff;
+    font-size:15.5px;
+    line-height:1.25;
+  }
+  .brand-sub{
+    font-size:11px;
+    color:var(--sidebar-text-dim);
+    letter-spacing:.04em;
+    text-transform:uppercase;
+  }
+  .nav-search{
+    margin:0 16px 18px;
+  }
+  .nav-search input{
+    width:100%;
+    background:#20242F;
+    border:1px solid var(--sidebar-line);
+    color:#fff;
+    border-radius:8px;
+    padding:8px 10px;
+    font-size:13px;
+    font-family:'Inter',sans-serif;
+    outline:none;
+  }
+  .nav-search input::placeholder{color:var(--sidebar-text-dim);}
+  .nav-search input:focus{border-color:var(--mustard);}
+
+  .nav-group{margin-bottom:6px;}
+  .nav-group-title{
+    font-size:11px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:.07em;
+    color:var(--sidebar-text-dim);
+    padding:10px 22px 6px;
+  }
+  .nav-link{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding:6px 22px;
+    font-size:13.5px;
+    color:var(--sidebar-text);
+    text-decoration:none;
+    cursor:pointer;
+    border-left:2px solid transparent;
+  }
+  .nav-link:hover{color:#fff;}
+  .nav-link.active{
+    color:#fff;
+    border-left-color:var(--mustard);
+    background:rgba(216,155,46,0.08);
+  }
+  .nav-method{
+    font-size:9.5px;
+    font-weight:600;
+    width:38px;
+    flex:none;
+    text-align:center;
+    padding:2px 0;
+    border-radius:4px;
+    letter-spacing:.02em;
+  }
+  .nm-GET{background:rgba(30,127,107,.25);color:#7FD8C4;}
+  .nm-POST{background:rgba(58,107,62,.25);color:#8FD98F;}
+  .nm-PUT{background:rgba(154,106,21,.3);color:#F0C169;}
+  .nm-DELETE{background:rgba(162,58,52,.3);color:#F0958E;}
+
+  /* ---------- Main ---------- */
+  main{
+    padding:48px 56px 120px;
+    max-width:900px;
+  }
+  .hero{
+    margin-bottom:40px;
+    padding-bottom:32px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:11.5px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--denim);
+    background:var(--denim-dim);
+    padding:4px 10px;
+    border-radius:20px;
+    margin-bottom:14px;
+  }
+  .hero h1{font-size:34px;color:var(--ink);}
+  .hero p{color:var(--ink-soft);font-size:15.5px;max-width:640px;}
+  .base-url{
+    margin-top:20px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:9px 14px;
+    font-size:13.5px;
+  }
+  .base-url .label{color:var(--ink-soft);font-family:'Inter',sans-serif;font-size:12px;}
+  .base-url code{color:var(--denim);font-weight:600;}
+
+  .info-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    margin-top:24px;
+  }
+  .info-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px 18px;
+  }
+  .info-card h4{font-size:13.5px;margin-bottom:6px;}
+  .info-card p{margin:0;font-size:13px;color:var(--ink-soft);}
+  .info-card code{font-size:12.5px;background:#F3F1EA;padding:1px 5px;border-radius:4px;}
+
+  .legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:22px;
+  }
+  .legend .badge{cursor:default;}
+
+  section.group{
+    margin-bottom:52px;
+    scroll-margin-top:24px;
+  }
+  .group-head{
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    margin-bottom:6px;
+  }
+  .group-head h2{font-size:22px;color:var(--ink);}
+  .group-count{
+    font-size:12px;
+    color:var(--ink-soft);
+    background:#F1EFE7;
+    padding:2px 9px;
+    border-radius:20px;
+  }
+  .group-desc{color:var(--ink-soft);font-size:14px;margin-bottom:22px;max-width:640px;}
+
+  /* ---------- Endpoint card ---------- */
+  .endpoint{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    margin-bottom:18px;
+    scroll-margin-top:24px;
+    overflow:hidden;
+  }
+  .endpoint-head{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:16px 20px;
+    border-bottom:1px solid var(--line);
+    flex-wrap:wrap;
+  }
+  .method{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    font-weight:600;
+    padding:4px 9px;
+    border-radius:6px;
+    letter-spacing:.02em;
+    flex:none;
+  }
+  .m-GET{background:var(--get-bg);color:var(--get);}
+  .m-POST{background:var(--post-bg);color:var(--post);}
+  .m-PUT{background:var(--put-bg);color:var(--put);}
+  .m-DELETE{background:var(--delete-bg);color:var(--delete);}
+
+  .path{font-size:14.5px;font-weight:500;color:var(--ink);}
+  .badge{
+    font-size:11px;
+    font-weight:600;
+    padding:3px 9px;
+    border-radius:20px;
+    letter-spacing:.02em;
+    white-space:nowrap;
+  }
+  .b-public{background:var(--pub-bg);color:var(--pub);}
+  .b-private{background:var(--priv-bg);color:var(--priv);}
+  .b-admin{background:var(--admin-bg);color:var(--admin);}
+  .endpoint-head .badge{margin-left:auto;}
+  .endpoint-head .badge + .badge{margin-left:0;}
+
+  .endpoint-body{padding:18px 20px 20px;}
+  .summary{font-size:14.5px;color:var(--ink);margin-bottom:14px;}
+  .summary b{color:var(--ink);}
+
+  .subhead{
+    font-size:11.5px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--ink-soft);
+    margin:16px 0 8px;
+  }
+  .subhead:first-child{margin-top:0;}
+
+  table.params{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+    margin-bottom:4px;
+  }
+  table.params th{
+    text-align:left;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    color:var(--ink-soft);
+    padding:6px 10px;
+    border-bottom:1px solid var(--line);
+  }
+  table.params td{
+    padding:8px 10px;
+    border-bottom:1px solid #F0EEE6;
+    vertical-align:top;
+  }
+  table.params tr:last-child td{border-bottom:none;}
+  table.params td.pname{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    color:var(--denim);
+    white-space:nowrap;
+  }
+  table.params td.ptype{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    white-space:nowrap;
+  }
+  .req{color:var(--delete);font-weight:600;font-size:10.5px;text-transform:uppercase;}
+  .opt{color:var(--ink-soft);font-weight:600;font-size:10.5px;text-transform:uppercase;}
+
+  pre{
+    background:#171A24;
+    color:#DDE1EC;
+    border-radius:8px;
+    padding:14px 16px;
+    font-size:12.5px;
+    overflow-x:auto;
+    line-height:1.55;
+    margin:0 0 4px;
+  }
+  pre .k{color:#7FD8C4;}
+  pre .s{color:#F0C169;}
+  pre .n{color:#9BB8F0;}
+  pre .b{color:#F0958E;}
+  pre .c{color:#6B7280;}
+
+  .code-row{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+  @media(min-width:760px){
+    .code-row.two{grid-template-columns:1fr 1fr;}
+  }
+  .code-label{
+    font-size:11px;
+    font-weight:600;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .status-chip{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    background:var(--get-bg);
+    color:var(--get);
+    padding:1px 6px;
+    border-radius:4px;
+  }
+  .status-chip.err{background:var(--delete-bg);color:var(--delete);}
+
+  .errors{
+    margin-top:14px;
+    font-size:12.5px;
+  }
+  .errors ul{margin:6px 0 0;padding-left:0;list-style:none;}
+  .errors li{
+    display:flex;
+    gap:8px;
+    padding:5px 0;
+    border-top:1px dashed var(--line);
+    color:var(--ink-soft);
+  }
+  .errors li:first-child{border-top:none;}
+  .errors code.code{
+    background:var(--delete-bg);
+    color:var(--delete);
+    font-size:11px;
+    padding:1px 6px;
+    border-radius:4px;
+    flex:none;
+    height:fit-content;
+  }
+
+  .note{
+    background:var(--mustard-dim);
+    border:1px solid #EED9A8;
+    border-radius:8px;
+    padding:12px 14px;
+    font-size:13px;
+    color:#6B4F12;
+    margin:16px 0;
+  }
+  .note b{color:#523C0B;}
+
+  footer{
+    margin-top:60px;
+    padding-top:24px;
+    border-top:1px solid var(--line);
+    color:var(--ink-soft);
+    font-size:12.5px;
+  }
+
+  @media(max-width:880px){
+    .shell{grid-template-columns:1fr;}
+    .sidebar{position:relative;height:auto;}
+    main{padding:32px 20px 80px;}
+    .info-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <nav class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-tag"></div>
+      <div>
+        <div class="brand-name">Apparel Store API</div>
+        <div class="brand-sub">Reference · v1.0</div>
+      </div>
+    </div>
+
+    <div class="nav-search">
+      <input type="text" id="navFilter" placeholder="Filter endpoints…">
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Start here</div>
+      <a class="nav-link" data-target="overview" href="#overview">Overview</a>
+      <a class="nav-link" data-target="auth-model" href="#auth-model">Authentication</a>
+      <a class="nav-link" data-target="conventions" href="#conventions">Conventions &amp; errors</a>
+    </div>
+
+    <div class="nav-group" data-group="auth">
+      <div class="nav-group-title">Auth</div>
+      <a class="nav-link" data-target="auth-register" href="#auth-register"><span class="nav-method nm-POST">POST</span>Register</a>
+      <a class="nav-link" data-target="auth-login" href="#auth-login"><span class="nav-method nm-POST">POST</span>Login</a>
+      <a class="nav-link" data-target="auth-logout" href="#auth-logout"><span class="nav-method nm-POST">POST</span>Logout</a>
+      <a class="nav-link" data-target="auth-me-get" href="#auth-me-get"><span class="nav-method nm-GET">GET</span>Get profile</a>
+      <a class="nav-link" data-target="auth-me-put" href="#auth-me-put"><span class="nav-method nm-PUT">PUT</span>Update profile</a>
+      <a class="nav-link" data-target="auth-password" href="#auth-password"><span class="nav-method nm-PUT">PUT</span>Change password</a>
+      <a class="nav-link" data-target="auth-addr-add" href="#auth-addr-add"><span class="nav-method nm-POST">POST</span>Add address</a>
+      <a class="nav-link" data-target="auth-addr-update" href="#auth-addr-update"><span class="nav-method nm-PUT">PUT</span>Update address</a>
+      <a class="nav-link" data-target="auth-addr-delete" href="#auth-addr-delete"><span class="nav-method nm-DELETE">DEL</span>Delete address</a>
+    </div>
+
+    <div class="nav-group" data-group="products">
+      <div class="nav-group-title">Products</div>
+      <a class="nav-link" data-target="prod-list" href="#prod-list"><span class="nav-method nm-GET">GET</span>List / search</a>
+      <a class="nav-link" data-target="prod-featured" href="#prod-featured"><span class="nav-method nm-GET">GET</span>Featured</a>
+      <a class="nav-link" data-target="prod-filters" href="#prod-filters"><span class="nav-method nm-GET">GET</span>Filter options</a>
+      <a class="nav-link" data-target="prod-get" href="#prod-get"><span class="nav-method nm-GET">GET</span>Single product</a>
+      <a class="nav-link" data-target="prod-review" href="#prod-review"><span class="nav-method nm-POST">POST</span>Add review</a>
+      <a class="nav-link" data-target="prod-create" href="#prod-create"><span class="nav-method nm-POST">POST</span>Create product</a>
+      <a class="nav-link" data-target="prod-update" href="#prod-update"><span class="nav-method nm-PUT">PUT</span>Update product</a>
+      <a class="nav-link" data-target="prod-delete" href="#prod-delete"><span class="nav-method nm-DELETE">DEL</span>Delete product</a>
+      <a class="nav-link" data-target="prod-stock" href="#prod-stock"><span class="nav-method nm-PUT">PUT</span>Update variant stock</a>
+    </div>
+
+    <div class="nav-group" data-group="cart">
+      <div class="nav-group-title">Cart</div>
+      <a class="nav-link" data-target="cart-get" href="#cart-get"><span class="nav-method nm-GET">GET</span>Get cart</a>
+      <a class="nav-link" data-target="cart-add" href="#cart-add"><span class="nav-method nm-POST">POST</span>Add item</a>
+      <a class="nav-link" data-target="cart-update" href="#cart-update"><span class="nav-method nm-PUT">PUT</span>Update item qty</a>
+      <a class="nav-link" data-target="cart-remove" href="#cart-remove"><span class="nav-method nm-DELETE">DEL</span>Remove item</a>
+      <a class="nav-link" data-target="cart-clear" href="#cart-clear"><span class="nav-method nm-DELETE">DEL</span>Clear cart</a>
+    </div>
+
+    <div class="nav-group" data-group="wishlist">
+      <div class="nav-group-title">Wishlist</div>
+      <a class="nav-link" data-target="wish-get" href="#wish-get"><span class="nav-method nm-GET">GET</span>Get wishlist</a>
+      <a class="nav-link" data-target="wish-add" href="#wish-add"><span class="nav-method nm-POST">POST</span>Add product</a>
+      <a class="nav-link" data-target="wish-remove" href="#wish-remove"><span class="nav-method nm-DELETE">DEL</span>Remove product</a>
+    </div>
+
+    <div class="nav-group" data-group="coupons">
+      <div class="nav-group-title">Coupons</div>
+      <a class="nav-link" data-target="coup-apply" href="#coup-apply"><span class="nav-method nm-POST">POST</span>Apply to cart</a>
+      <a class="nav-link" data-target="coup-remove" href="#coup-remove"><span class="nav-method nm-DELETE">DEL</span>Remove from cart</a>
+      <a class="nav-link" data-target="coup-list" href="#coup-list"><span class="nav-method nm-GET">GET</span>List all</a>
+      <a class="nav-link" data-target="coup-create" href="#coup-create"><span class="nav-method nm-POST">POST</span>Create</a>
+      <a class="nav-link" data-target="coup-get" href="#coup-get"><span class="nav-method nm-GET">GET</span>Get one</a>
+      <a class="nav-link" data-target="coup-update" href="#coup-update"><span class="nav-method nm-PUT">PUT</span>Update</a>
+      <a class="nav-link" data-target="coup-delete" href="#coup-delete"><span class="nav-method nm-DELETE">DEL</span>Delete</a>
+    </div>
+
+    <div class="nav-group" data-group="orders">
+      <div class="nav-group-title">Orders</div>
+      <a class="nav-link" data-target="ord-create" href="#ord-create"><span class="nav-method nm-POST">POST</span>Checkout</a>
+      <a class="nav-link" data-target="ord-mine" href="#ord-mine"><span class="nav-method nm-GET">GET</span>My orders</a>
+      <a class="nav-link" data-target="ord-get" href="#ord-get"><span class="nav-method nm-GET">GET</span>Single order</a>
+      <a class="nav-link" data-target="ord-cancel" href="#ord-cancel"><span class="nav-method nm-PUT">PUT</span>Cancel order</a>
+      <a class="nav-link" data-target="ord-all" href="#ord-all"><span class="nav-method nm-GET">GET</span>All orders</a>
+      <a class="nav-link" data-target="ord-status" href="#ord-status"><span class="nav-method nm-PUT">PUT</span>Update status</a>
+    </div>
+
+    <div class="nav-group" data-group="admin">
+      <div class="nav-group-title">Admin</div>
+      <a class="nav-link" data-target="admin-dash" href="#admin-dash"><span class="nav-method nm-GET">GET</span>Dashboard stats</a>
+      <a class="nav-link" data-target="admin-users" href="#admin-users"><span class="nav-method nm-GET">GET</span>List users</a>
+      <a class="nav-link" data-target="admin-user-get" href="#admin-user-get"><span class="nav-method nm-GET">GET</span>Get user</a>
+      <a class="nav-link" data-target="admin-user-update" href="#admin-user-update"><span class="nav-method nm-PUT">PUT</span>Update user</a>
+      <a class="nav-link" data-target="admin-user-delete" href="#admin-user-delete"><span class="nav-method nm-DELETE">DEL</span>Delete user</a>
+    </div>
+
+    <div class="nav-group" data-group="health">
+      <div class="nav-group-title">Misc</div>
+      <a class="nav-link" data-target="health" href="#health"><span class="nav-method nm-GET">GET</span>Health check</a>
+    </div>
+  </nav>
+
+  <!-- ============ MAIN ============ -->
+  <main>
+
+    <div class="hero" id="overview">
+      <span class="eyebrow">● Apparel E‑commerce Backend</span>
+      <h1>API Reference</h1>
+      <p>Every endpoint exposed by the Node.js / Express / MongoDB backend — what it needs, what it returns, and who's allowed to call it. Built for the React frontend of this practice project.</p>
+
+      <div class="base-url">
+        <span class="label">Base URL</span>
+        <code>http://localhost:5000/api</code>
+      </div>
+
+      <div class="legend">
+        <span class="badge b-public">Public</span>
+        <span class="badge b-private">Private</span>
+        <span class="badge b-admin">Admin only</span>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h4>Response envelope</h4>
+          <p>Every response is JSON with a <code>success</code> boolean. On success you'll get extra keys (e.g. <code>product</code>, <code>orders</code>). On failure: <code>{ success: false, message }</code>.</p>
+        </div>
+        <div class="info-card">
+          <h4>Payments</h4>
+          <p>No real payment gateway. Checkout runs a mock processor — <code>MockCard</code>/<code>MockUPI</code> settle instantly, <code>CashOnDelivery</code> stays pending until delivery.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="group" id="auth-model">
+      <div class="group-head"><h2>Authentication</h2></div>
+      <p class="group-desc">
+        Register or log in to receive a JWT. It's returned two ways — pick whichever fits your React setup:
+      </p>
+      <table class="params" style="margin-bottom:18px;">
+        <tr><th style="width:160px;">Method</th><th>How it works</th></tr>
+        <tr>
+          <td class="pname">Bearer header</td>
+          <td>Save the <code>token</code> from the login/register response, then send <code>Authorization: Bearer &lt;token&gt;</code> on every request to a Private/Admin route.</td>
+        </tr>
+        <tr>
+          <td class="pname">httpOnly cookie</td>
+          <td>A <code>jwt</code> cookie is set automatically on login/register. Send requests with <code>credentials: 'include'</code> (fetch) or <code>withCredentials: true</code> (axios) — no header needed.</td>
+        </tr>
+      </table>
+      <div class="note"><b>Route access levels</b> used throughout this doc: <span class="badge b-public">Public</span> needs nothing. <span class="badge b-private">Private</span> needs a valid token from any logged-in user. <span class="badge b-admin">Admin only</span> needs a token whose user has <code>role: "admin"</code> — attempting these as a normal user returns <code>403</code>.</div>
+    </section>
+
+    <section class="group" id="conventions">
+      <div class="group-head"><h2>Conventions &amp; common errors</h2></div>
+      <p class="group-desc">These status codes show up across almost every endpoint, so they're documented once here instead of repeated on every card below.</p>
+      <table class="params">
+        <tr><th style="width:90px;">Status</th><th>Meaning</th></tr>
+        <tr><td class="pname">400</td><td>Validation failed — missing/invalid fields in the body or query.</td></tr>
+        <tr><td class="pname">401</td><td>No token, an expired/invalid token, or wrong credentials on login.</td></tr>
+        <tr><td class="pname">403</td><td>Valid token, but not allowed — e.g. a non-admin hitting an Admin-only route, or trying to view someone else's order.</td></tr>
+        <tr><td class="pname">404</td><td>The resource (product, order, coupon, address, user…) doesn't exist.</td></tr>
+        <tr><td class="pname">500</td><td>Unexpected server error.</td></tr>
+      </table>
+    </section>
+
+    <!-- ================= AUTH ================= -->
+    <section class="group" data-group="auth">
+      <div class="group-head"><h2>Auth</h2><span class="group-count">9 endpoints</span></div>
+      <p class="group-desc">Registration, login, profile, and the user's saved shipping addresses.</p>
+
+      <!-- Register -->
+      <div class="endpoint" id="auth-register">
+        <div class="endpoint-head">
+          <span class="method m-POST">POST</span><span class="path">/api/auth/register</span>
+          <span class="badge b-public">Public</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Create a new shopper account. Automatically creates an empty cart and wishlist for the user, and logs them in immediately.</p>
+          <div class="subhead">Request body</div>
+          <table class="params">
+            <tr><th>Field</th><th>Type</th><th>Required</th></tr>
+            <tr><td class="pname">name</td><td class="ptype">string</td><td><span class="req">required</span></td></tr>
+            <tr><td class="pname">email</td><td class="ptype">string</td><td><span class="req">required</span></td></tr>
+            <tr><td class="pname">password</td><td class="ptype">string, min 6 chars</td><td><span class="req">required</span></td></tr>
+          </table>
+          <div class="code-row two">
+            <div>
+              <div class="code-label">Body <span class="status-chip">example</span></div>
+              <pre>{
+  <span class="k">"name"</span>: <span class="s">"Priya Sharma"</span>,
+  <span class="k">"email"</span>: <span class="s">"priya@example.com"</span>,
+  <span class="k">"password"</span>: <span class="s">"Secret@123"</span>
+}</pre>
+            </div>
+            <div>
+              <div class="code-label">Response <span class="status-chip">201</span></div>
+              <pre>{
+  <span class="k">"success"</span>: <span class="n">true</span>,
+  <span class="k">"token"</span>: <span class="s">"eyJhbGciOi..."</span>,
+  <span class="k">"user"</span>: {
+    <span class="k">"_id"</span>: <span class="s">"66b1f2a4c9e7..."</span>,
+    <span class="k">"name"</span>: <span class="s">"Priya Sharma"</span>,
+    <span class="k">"email"</span>: <span class="s">"priya@example.com"</span>,
+    <span class="k">"role"</span>: <span class="s">"user"</span>
+  }
+}</pre>
+            </div>
+          </div>
+          <div class="errors"><ul>
+            <li><code class="code">400</code> Missing name, email or password</li>
+            <li><code class="code">400</code> An account with this email already exists</li>
+          </ul></div>
+        </div>
+      </div>
+
+      <!-- Login -->
+      <div class="endpoint" id="auth-login">
+        <div class="endpoint-head">
+          <span class="method m-POST">POST</span><span class="path">/api/auth/login</span>
+          <span class="badge b-public">Public</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Log in with email and password, receive a fresh JWT.</p>
+          <div class="subhead">Request body</div>
+          <table class="params">
+            <tr><th>Field</th><th>Type</th><th>Required</th></tr>
+            <tr><td class="pname">email</td><td class="ptype">string</td><td><span class="req">required</span></td></tr>
+            <tr><td class="pname">password</td><td class="ptype">string</td><td><span class="req">required</span></td></tr>
+          </table>
+          <div class="code-row two">
+            <div>
+              <div class="code-label">Body <span class="status-chip">example</span></div>
+              <pre>{
+  <span class="k">"email"</span>: <span class="s">"priya@example.com"</span>,
+  <span class="k">"password"</span>: <span class="s">"Secret@123"</span>
+}</pre>
+            </div>
+            <div>
+              <div class="code-label">Response <span class="status-chip">200</span></div>
+              <pre>{
+  <span class="k">"success"</span>: <span class="n">true</span>,
+  <span class="k">"token"</span>: <span class="s">"eyJhbGciOi..."</span>,
+  <span class="k">"user"</span>: {
+    <span class="k">"_id"</span>: <span class="s">"66b1f2a4c9e7..."</span>,
+    <span class="k">"name"</span>: <span class="s">"Priya Sharma"</span>,
+    <span class="k">"email"</span>: <span class="s">"priya@example.com"</span>,
+    <span class="k">"role"</span>: <span class="s">"user"</span>
+  }
+}</pre>
+            </div>
+          </div>
+          <div class="errors"><ul>
+            <li><code class="code">400</code> Missing email or password</li>
+            <li><code class="code">401</code> Invalid email or password</li>
+            <li><code class="code">403</code> Account has been deactivated</li>
+          </ul></div>
+        </div>
+      </div>
+
+      <!-- Logout -->
+      <div class="endpoint" id="auth-logout">
+        <div class="endpoint-head">
+          <span class="method m-POST">POST</span><span class="path">/api/auth/logout</span>
+          <span class="badge b-private">Private</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Clears the <code>jwt</code> httpOnly cookie. If you're using the Bearer-header approach instead, just discard the token client-side — this call is mostly for cookie-based setups.</p>
+          <div class="code-row">
+            <div>
+              <div class="code-label">Response <span class="status-chip">200</span></div>
+              <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"message"</span>: <span class="s">"Logged out successfully"</span> }</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Get me -->
+      <div class="endpoint" id="auth-me-get">
+        <div class="endpoint-head">
+          <span class="method m-GET">GET</span><span class="path">/api/auth/me</span>
+          <span class="badge b-private">Private</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Get the logged-in user's full profile — useful for restoring session state on app load.</p>
+          <div class="code-row">
+            <div>
+              <div class="code-label">Response <span class="status-chip">200</span></div>
+              <pre>{
+  <span class="k">"success"</span>: <span class="n">true</span>,
+  <span class="k">"user"</span>: {
+    <span class="k">"_id"</span>: <span class="s">"66b1f2a4c9e7..."</span>,
+    <span class="k">"name"</span>: <span class="s">"Priya Sharma"</span>,
+    <span class="k">"email"</span>: <span class="s">"priya@example.com"</span>,
+    <span class="k">"role"</span>: <span class="s">"user"</span>,
+    <span class="k">"phone"</span>: <span class="s">""</span>,
+    <span class="k">"avatar"</span>: <span class="s">""</span>,
+    <span class="k">"addresses"</span>: [],
+    <span class="k">"isActive"</span>: <span class="n">true</span>,
+    <span class="k">"createdAt"</span>: <span class="s">"2026-08-01T10:12:00.000Z"</span>
+  }
+}</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Update me -->
+      <div class="endpoint" id="auth-me-put">
+        <div class="endpoint-head">
+          <span class="method m-PUT">PUT</span><span class="path">/api/auth/me</span>
+          <span class="badge b-private">Private</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Update the logged-in user's own name, phone, or avatar URL. All fields optional — only send what changed.</p>
+          <div class="subhead">Request body</div>
+          <table class="params">
+            <tr><th>Field</th><th>Type</th><th>Required</th></tr>
+            <tr><td class="pname">name</td><td class="ptype">string</td><td><span class="opt">optional</span></td></tr>
+            <tr><td class="pname">phone</td><td class="ptype">string</td><td><span class="opt">optional</span></td></tr>
+            <tr><td class="pname">avatar</td><td class="ptype">string (URL)</td><td><span class="opt">optional</span></td></tr>
+          </table>
+          <div class="code-row two">
+            <div>
+              <div class="code-label">Body <span class="status-chip">example</span></div>
+              <pre>{ <span class="k">"phone"</span>: <span class="s">"+91 98765 43210"</span> }</pre>
+            </div>
+            <div>
+              <div class="code-label">Response <span class="status-chip">200</span></div>
+              <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"user"</span>: { <span class="c">...updated user</span> } }</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Change password -->
+      <div class="endpoint" id="auth-password">
+        <div class="endpoint-head">
+          <span class="method m-PUT">PUT</span><span class="path">/api/auth/change-password</span>
+          <span class="badge b-private">Private</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Change the logged-in user's password. Requires the current password for confirmation.</p>
+          <div class="subhead">Request body</div>
+          <table class="params">
+            <tr><th>Field</th><th>Type</th><th>Required</th></tr>
+            <tr><td class="pname">currentPassword</td><td class="ptype">string</td><td><span class="req">required</span></td></tr>
+            <tr><td class="pname">newPassword</td><td class="ptype">string, min 6 chars</td><td><span class="req">required</span></td></tr>
+          </table>
+          <div class="code-row two">
+            <div>
+              <div class="code-label">Response <span class="status-chip">200</span></div>
+              <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"message"</span>: <span class="s">"Password updated successfully"</span> }</pre>
+            </div>
+            <div>
+              <div class="errors"><ul>
+                <li><code class="code">401</code> Current password is incorrect</li>
+              </ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add address -->
+      <div class="endpoint" id="auth-addr-add">
+        <div class="endpoint-head">
+          <span class="method m-POST">POST</span><span class="path">/api/auth/addresses</span>
+          <span class="badge b-private">Private</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Add a shipping address to the user's address book. Setting <code>isDefault: true</code> automatically un-defaults any other saved address.</p>
+          <div class="subhead">Request body</div>
+          <table class="params">
+            <tr><th>Field</th><th>Type</th><th>Required</th></tr>
+            <tr><td class="pname">fullName</td><td class="ptype">string</td><td><span class="req">required</span></td></tr>
+            <tr><td class="pname">phone</td><td class="ptype">string</td><td><span class="req">required</span></td></tr>
+            <tr><td class="pname">addressLine1</td><td class="ptype">string</td><td><span class="req">required</span></td></tr>
+            <tr><td class="pname">addressLine2</td><td class="ptype">string</td><td><span class="opt">optional</span></td></tr>
+            <tr><td class="pname">city</td><td class="ptype">string</td><td><span class="req">required</span></td></tr>
+            <tr><td class="pname">state</td><td class="ptype">string</td><td><span class="req">required</span></td></tr>
+            <tr><td class="pname">postalCode</td><td class="ptype">string</td><td><span class="req">required</span></td></tr>
+            <tr><td class="pname">country</td><td class="ptype">string</td><td><span class="opt">optional, default "India"</span></td></tr>
+            <tr><td class="pname">label</td><td class="ptype">string</td><td><span class="opt">optional, default "Home"</span></td></tr>
+            <tr><td class="pname">isDefault</td><td class="ptype">boolean</td><td><span class="opt">optional</span></td></tr>
+          </table>
+          <div class="code-row two">
+            <div>
+              <div class="code-label">Body <span class="status-chip">example</span></div>
+              <pre>{
+  <span class="k">"label"</span>: <span class="s">"Home"</span>,
+  <span class="k">"fullName"</span>: <span class="s">"Priya Sharma"</span>,
+  <span class="k">"phone"</span>: <span class="s">"9876543210"</span>,
+  <span class="k">"addressLine1"</span>: <span class="s">"221B Model Town"</span>,
+  <span class="k">"city"</span>: <span class="s">"Jalandhar"</span>,
+  <span class="k">"state"</span>: <span class="s">"Punjab"</span>,
+  <span class="k">"postalCode"</span>: <span class="s">"144001"</span>,
+  <span class="k">"country"</span>: <span class="s">"India"</span>,
+  <span class="k">"isDefault"</span>: <span class="n">true</span>
+}</pre>
+            </div>
+            <div>
+              <div class="code-label">Response <span class="status-chip">201</span></div>
+              <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"addresses"</span>: [ { <span class="c">...</span> } ] }</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Update address -->
+      <div class="endpoint" id="auth-addr-update">
+        <div class="endpoint-head">
+          <span class="method m-PUT">PUT</span><span class="path">/api/auth/addresses/:addressId</span>
+          <span class="badge b-private">Private</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Update an existing address. Send only the fields you want to change.</p>
+          <div class="subhead">Path parameters</div>
+          <table class="params">
+            <tr><th>Param</th><th>Type</th><th>Description</th></tr>
+            <tr><td class="pname">addressId</td><td class="ptype">string</td><td>The <code>_id</code> of the address subdocument</td></tr>
+          </table>
+          <div class="code-row two">
+            <div>
+              <div class="code-label">Response <span class="status-chip">200</span></div>
+              <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"addresses"</span>: [ <span class="c">...</span> ] }</pre>
+            </div>
+            <div>
+              <div class="errors"><ul><li><code class="code">404</code> Address not found</li></ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Delete address -->
+      <div class="endpoint" id="auth-addr-delete">
+        <div class="endpoint-head">
+          <span class="method m-DELETE">DELETE</span><span class="path">/api/auth/addresses/:addressId</span>
+          <span class="badge b-private">Private</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Remove a saved address.</p>
+          <div class="code-row two">
+            <div>
+              <div class="code-label">Response <span class="status-chip">200</span></div>
+              <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"addresses"</span>: [ <span class="c">...</span> ] }</pre>
+            </div>
+            <div>
+              <div class="errors"><ul><li><code class="code">404</code> Address not found</li></ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRODUCTS ================= -->
+    <section class="group" data-group="products">
+      <div class="group-head"><h2>Products</h2><span class="group-count">9 endpoints</span></div>
+      <p class="group-desc">Browsing, searching, reviews, and admin management of the product catalog. Each product has size/color <b>variants</b>, each tracked with its own stock count.</p>
+
+      <div class="endpoint" id="prod-list">
+        <div class="endpoint-head">
+          <span class="method m-GET">GET</span><span class="path">/api/products</span>
+          <span class="badge b-public">Public</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">List products with search, filtering, sorting, and pagination — this powers the storefront's category and search pages.</p>
+          <div class="subhead">Query parameters (all optional)</div>
+          <table class="params">
+            <tr><th>Param</th><th>Type</th><th>Notes</th></tr>
+            <tr><td class="pname">keyword</td><td class="ptype">string</td><td>Full-text search across name, description, tags</td></tr>
+            <tr><td class="pname">category</td><td class="ptype">string</td><td><code>Clothing</code> · <code>Shoes</code> · <code>Hats</code> · <code>Accessories</code></td></tr>
+            <tr><td class="pname">subCategory</td><td class="ptype">string</td><td>e.g. <code>T-Shirts</code>, <code>Jeans</code>, <code>Sneakers</code></td></tr>
+            <tr><td class="pname">brand</td><td class="ptype">string</td><td>Exact brand match</td></tr>
+            <tr><td class="pname">gender</td><td class="ptype">string</td><td><code>Men</code> · <code>Women</code> · <code>Unisex</code> · <code>Kids</code></td></tr>
+            <tr><td class="pname">minPrice / maxPrice</td><td class="ptype">number</td><td>Price range filter</td></tr>
+            <tr><td class="pname">size / color</td><td class="ptype">string</td><td>Matches products that have a variant with this size/color and stock</td></tr>
+            <tr><td class="pname">rating</td><td class="ptype">number</td><td>Minimum average rating (1–5)</td></tr>
+            <tr><td class="pname">sort</td><td class="ptype">string</td><td><code>price_asc</code> · <code>price_desc</code> · <code>newest</code> · <code>rating</code> · <code>popular</code></td></tr>
+            <tr><td class="pname">page</td><td class="ptype">number</td><td>Default <code>1</code></td></tr>
+            <tr><td class="pname">limit</td><td class="ptype">number</td><td>Default <code>12</code>, max <code>50</code></td></tr>
+          </table>
+          <div class="code-row two">
+            <div>
+              <div class="code-label">Example request</div>
+              <pre>GET /api/products?category=Shoes&amp;sort=price_asc&amp;page=1&amp;limit=12</pre>
+            </div>
+            <div>
+              <div class="code-label">Response <span class="status-chip">200</span></div>
+              <pre>{
+  <span class="k">"success"</span>: <span class="n">true</span>,
+  <span class="k">"count"</span>: <span class="n">12</span>,
+  <span class="k">"total"</span>: <span class="n">42</span>,
+  <span class="k">"page"</span>: <span class="n">1</span>,
+  <span class="k">"pages"</span>: <span class="n">4</span>,
+  <span class="k">"products"</span>: [ { <span class="c">...product (no reviews)</span> } ]
+}</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="endpoint" id="prod-featured">
+        <div class="endpoint-head">
+          <span class="method m-GET">GET</span><span class="path">/api/products/featured</span>
+          <span class="badge b-public">Public</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Up to 8 products flagged <code>isFeatured: true</code> — for a homepage carousel/grid.</p>
+          <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"count"</span>: <span class="n">8</span>, <span class="k">"products"</span>: [ <span class="c">...</span> ] }</pre>
+        </div>
+      </div>
+
+      <div class="endpoint" id="prod-filters">
+        <div class="endpoint-head">
+          <span class="method m-GET">GET</span><span class="path">/api/products/filters</span>
+          <span class="badge b-public">Public</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Returns the distinct category and brand values currently in the catalog — use to populate filter dropdowns/sidebars dynamically instead of hardcoding them.</p>
+          <pre>{
+  <span class="k">"success"</span>: <span class="n">true</span>,
+  <span class="k">"categories"</span>: [<span class="s">"Clothing"</span>, <span class="s">"Shoes"</span>, <span class="s">"Hats"</span>],
+  <span class="k">"brands"</span>: [<span class="s">"UrbanBasics"</span>, <span class="s">"DenimCo"</span>, <span class="s">"SprintX"</span>]
+}</pre>
+        </div>
+      </div>
+
+      <div class="endpoint" id="prod-get">
+        <div class="endpoint-head">
+          <span class="method m-GET">GET</span><span class="path">/api/products/:id</span>
+          <span class="badge b-public">Public</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Full product detail, including all reviews (with reviewer name/avatar populated) — for the product detail page.</p>
+          <div class="subhead">Path parameters</div>
+          <table class="params">
+            <tr><th>Param</th><th>Type</th><th>Description</th></tr>
+            <tr><td class="pname">id</td><td class="ptype">string</td><td>Product's Mongo <code>_id</code></td></tr>
+          </table>
+          <div class="code-row two">
+            <div>
+              <div class="code-label">Response <span class="status-chip">200</span></div>
+              <pre>{
+  <span class="k">"success"</span>: <span class="n">true</span>,
+  <span class="k">"product"</span>: {
+    <span class="k">"_id"</span>: <span class="s">"66b2..."</span>,
+    <span class="k">"name"</span>: <span class="s">"Running Sneakers"</span>,
+    <span class="k">"slug"</span>: <span class="s">"running-sneakers-123456"</span>,
+    <span class="k">"category"</span>: <span class="s">"Shoes"</span>,
+    <span class="k">"price"</span>: <span class="n">2999</span>,
+    <span class="k">"discountPrice"</span>: <span class="n">2399</span>,
+    <span class="k">"finalPrice"</span>: <span class="n">2399</span>,
+    <span class="k">"variants"</span>: [
+      { <span class="k">"size"</span>: <span class="s">"9"</span>, <span class="k">"color"</span>: <span class="s">"Black"</span>, <span class="k">"stock"</span>: <span class="n">8</span> }
+    ],
+    <span class="k">"ratingsAverage"</span>: <span class="n">4.5</span>,
+    <span class="k">"numReviews"</span>: <span class="n">2</span>,
+    <span class="k">"reviews"</span>: [ <span class="c">...</span> ]
+  }
+}</pre>
+            </div>
+            <div>
+              <div class="errors"><ul><li><code class="code">404</code> Product not found</li></ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="endpoint" id="prod-review">
+        <div class="endpoint-head">
+          <span class="method m-POST">POST</span><span class="path">/api/products/:id/reviews</span>
+          <span class="badge b-private">Private</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Add a rating + written review. One review per user per product; also recalculates the product's average rating.</p>
+          <div class="subhead">Request body</div>
+          <table class="params">
+            <tr><th>Field</th><th>Type</th><th>Required</th></tr>
+            <tr><td class="pname">rating</td><td class="ptype">number, 1–5</td><td><span class="req">required</span></td></tr>
+            <tr><td class="pname">comment</td><td class="ptype">string</td><td><span class="req">required</span></td></tr>
+          </table>
+          <div class="code-row two">
+            <div>
+              <div class="code-label">Response <span class="status-chip">201</span></div>
+              <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"message"</span>: <span class="s">"Review added"</span> }</pre>
+            </div>
+            <div>
+              <div class="errors"><ul>
+                <li><code class="code">400</code> Missing rating or comment</li>
+                <li><code class="code">400</code> Already reviewed this product</li>
+              </ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="endpoint" id="prod-create">
+        <div class="endpoint-head">
+          <span class="method m-POST">POST</span><span class="path">/api/products</span>
+          <span class="badge b-admin">Admin only</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Create a new product listing.</p>
+          <div class="subhead">Request body</div>
+          <table class="params">
+            <tr><th>Field</th><th>Type</th><th>Required</th></tr>
+            <tr><td class="pname">name</td><td class="ptype">string</td><td><span class="req">required</span></td></tr>
+            <tr><td class="pname">description</td><td class="ptype">string</td><td><span class="req">required</span></td></tr>
+            <tr><td class="pname">category</td><td class="ptype">enum</td><td><span class="req">required</span> — Clothing/Shoes/Hats/Accessories</td></tr>
+            <tr><td class="pname">price</td><td class="ptype">number</td><td><span class="req">required</span></td></tr>
+            <tr><td class="pname">subCategory, brand, gender</td><td class="ptype">string</td><td><span class="opt">optional</span></td></tr>
+            <tr><td class="pname">discountPrice</td><td class="ptype">number</td><td><span class="opt">optional</span>, must be &lt; price</td></tr>
+            <tr><td class="pname">images</td><td class="ptype">array</td><td><span class="opt">optional</span> — <code>[{ url, altText }]</code></td></tr>
+            <tr><td class="pname">variants</td><td class="ptype">array</td><td><span class="opt">optional</span> — <code>[{ size, color, stock }]</code></td></tr>
+            <tr><td class="pname">isFeatured</td><td class="ptype">boolean</td><td><span class="opt">optional</span></td></tr>
+            <tr><td class="pname">tags</td><td class="ptype">array of string</td><td><span class="opt">optional</span></td></tr>
+          </table>
+          <div class="code-row two">
+            <div>
+              <div class="code-label">Body <span class="status-chip">example</span></div>
+              <pre>{
+  <span class="k">"name"</span>: <span class="s">"Classic Cotton T-Shirt"</span>,
+  <span class="k">"description"</span>: <span class="s">"Soft, breathable 100% cotton."</span>,
+  <span class="k">"category"</span>: <span class="s">"Clothing"</span>,
+  <span class="k">"subCategory"</span>: <span class="s">"T-Shirts"</span>,
+  <span class="k">"brand"</span>: <span class="s">"UrbanBasics"</span>,
+  <span class="k">"gender"</span>: <span class="s">"Unisex"</span>,
+  <span class="k">"price"</span>: <span class="n">599</span>,
+  <span class="k">"discountPrice"</span>: <span class="n">449</span>,
+  <span class="k">"images"</span>: [{ <span class="k">"url"</span>: <span class="s">"https://..."</span> }],
+  <span class="k">"variants"</span>: [
+    { <span class="k">"size"</span>: <span class="s">"M"</span>, <span class="k">"color"</span>: <span class="s">"Black"</span>, <span class="k">"stock"</span>: <span class="n">25</span> }
+  ],
+  <span class="k">"isFeatured"</span>: <span class="n">true</span>
+}</pre>
+            </div>
+            <div>
+              <div class="code-label">Response <span class="status-chip">201</span></div>
+              <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"product"</span>: { <span class="c">...created product</span> } }</pre>
+              <div class="errors"><ul><li><code class="code">400</code> Missing name, description, category or price</li></ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="endpoint" id="prod-update">
+        <div class="endpoint-head">
+          <span class="method m-PUT">PUT</span><span class="path">/api/products/:id</span>
+          <span class="badge b-admin">Admin only</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Update any subset of a product's fields (same field list as Create). Only the fields present in the body are changed.</p>
+          <div class="code-row two">
+            <div>
+              <div class="code-label">Response <span class="status-chip">200</span></div>
+              <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"product"</span>: { <span class="c">...</span> } }</pre>
+            </div>
+            <div>
+              <div class="errors"><ul><li><code class="code">404</code> Product not found</li></ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="endpoint" id="prod-delete">
+        <div class="endpoint-head">
+          <span class="method m-DELETE">DELETE</span><span class="path">/api/products/:id</span>
+          <span class="badge b-admin">Admin only</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">By default this is a <b>soft delete</b> — sets <code>isActive: false</code> so it disappears from the storefront but stays linked to any past orders. Pass <code>?hard=true</code> to permanently remove it instead.</p>
+          <div class="subhead">Query parameters</div>
+          <table class="params">
+            <tr><th>Param</th><th>Type</th><th>Notes</th></tr>
+            <tr><td class="pname">hard</td><td class="ptype">boolean</td><td><span class="opt">optional</span> — <code>true</code> permanently deletes the document</td></tr>
+          </table>
+          <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"message"</span>: <span class="s">"Product deactivated (soft deleted)"</span> }</pre>
+        </div>
+      </div>
+
+      <div class="endpoint" id="prod-stock">
+        <div class="endpoint-head">
+          <span class="method m-PUT">PUT</span><span class="path">/api/products/:id/stock</span>
+          <span class="badge b-admin">Admin only</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Set the stock count for one size/color variant. Creates the variant if that combination doesn't exist yet.</p>
+          <div class="subhead">Request body</div>
+          <table class="params">
+            <tr><th>Field</th><th>Type</th><th>Required</th></tr>
+            <tr><td class="pname">size</td><td class="ptype">string</td><td><span class="req">required</span></td></tr>
+            <tr><td class="pname">color</td><td class="ptype">string</td><td><span class="req">required</span></td></tr>
+            <tr><td class="pname">stock</td><td class="ptype">number</td><td><span class="req">required</span></td></tr>
+          </table>
+          <div class="code-row two">
+            <div>
+              <div class="code-label">Body <span class="status-chip">example</span></div>
+              <pre>{ <span class="k">"size"</span>: <span class="s">"M"</span>, <span class="k">"color"</span>: <span class="s">"Black"</span>, <span class="k">"stock"</span>: <span class="n">40</span> }</pre>
+            </div>
+            <div>
+              <div class="code-label">Response <span class="status-chip">200</span></div>
+              <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"product"</span>: { <span class="c">...</span> } }</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CART ================= -->
+    <section class="group" data-group="cart">
+      <div class="group-head"><h2>Cart</h2><span class="group-count">5 endpoints</span></div>
+      <p class="group-desc">Every route requires login. Each user has exactly one cart. Prices are captured on the item when it's added, so the cart won't silently change price if an admin edits the product later — stock is re-checked again at checkout.</p>
+
+      <div class="endpoint" id="cart-get">
+        <div class="endpoint-head">
+          <span class="method m-GET">GET</span><span class="path">/api/cart</span>
+          <span class="badge b-private">Private</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Get the logged-in user's cart, including computed totals.</p>
+          <pre>{
+  <span class="k">"success"</span>: <span class="n">true</span>,
+  <span class="k">"cart"</span>: {
+    <span class="k">"_id"</span>: <span class="s">"66c1..."</span>,
+    <span class="k">"items"</span>: [
+      {
+        <span class="k">"_id"</span>: <span class="s">"66c2..."</span>,
+        <span class="k">"product"</span>: <span class="s">"66b2..."</span>,
+        <span class="k">"name"</span>: <span class="s">"Running Sneakers"</span>,
+        <span class="k">"size"</span>: <span class="s">"9"</span>,
+        <span class="k">"color"</span>: <span class="s">"Black"</span>,
+        <span class="k">"price"</span>: <span class="n">2399</span>,
+        <span class="k">"quantity"</span>: <span class="n">2</span>
+      }
+    ],
+    <span class="k">"coupon"</span>: <span class="n">null</span>,
+    <span class="k">"subtotal"</span>: <span class="n">4798</span>,
+    <span class="k">"discountAmount"</span>: <span class="n">0</span>,
+    <span class="k">"total"</span>: <span class="n">4798</span>
+  }
+}</pre>
+        </div>
+      </div>
+
+      <div class="endpoint" id="cart-add">
+        <div class="endpoint-head">
+          <span class="method m-POST">POST</span><span class="path">/api/cart/items</span>
+          <span class="badge b-private">Private</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Add a product variant to the cart. If the same product/size/color combination is already in the cart, quantities are merged instead of adding a duplicate line.</p>
+          <div class="subhead">Request body</div>
+          <table class="params">
+            <tr><th>Field</th><th>Type</th><th>Required</th></tr>
+            <tr><td class="pname">productId</td><td class="ptype">string</td><td><span class="req">required</span></td></tr>
+            <tr><td class="pname">size</td><td class="ptype">string</td><td><span class="req">required</span></td></tr>
+            <tr><td class="pname">color</td><td class="ptype">string</td><td><span class="req">required</span></td></tr>
+            <tr><td class="pname">quantity</td><td class="ptype">number</td><td><span class="opt">optional, default 1</span></td></tr>
+          </table>
+          <div class="code-row two">
+            <div>
+              <div class="code-label">Body <span class="status-chip">example</span></div>
+              <pre>{
+  <span class="k">"productId"</span>: <span class="s">"66b2..."</span>,
+  <span class="k">"size"</span>: <span class="s">"9"</span>,
+  <span class="k">"color"</span>: <span class="s">"Black"</span>,
+  <span class="k">"quantity"</span>: <span class="n">2</span>
+}</pre>
+            </div>
+            <div>
+              <div class="code-label">Response <span class="status-chip">201</span></div>
+              <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"cart"</span>: { <span class="c">...</span> } }</pre>
+            </div>
+          </div>
+          <div class="errors"><ul>
+            <li><code class="code">400</code> Missing productId, size or color</li>
+            <li><code class="code">404</code> Product not found</li>
+            <li><code class="code">400</code> Selected size/color combination not available</li>
+            <li><code class="code">400</code> Only N item(s) left in stock for this option</li>
+          </ul></div>
+        </div>
+      </div>
+
+      <div class="endpoint" id="cart-update">
+        <div class="endpoint-head">
+          <span class="method m-PUT">PUT</span><span class="path">/api/cart/items/:itemId</span>
+          <span class="badge b-private">Private</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Change the quantity of one cart line item.</p>
+          <div class="subhead">Path parameters</div>
+          <table class="params">
+            <tr><th>Param</th><th>Type</th><th>Description</th></tr>
+            <tr><td class="pname">itemId</td><td class="ptype">string</td><td>The cart item's <code>_id</code> (from <code>cart.items[i]._id</code>)</td></tr>
+          </table>
+          <div class="subhead">Request body</div>
+          <table class="params">
+            <tr><th>Field</th><th>Type</th><th>Required</th></tr>
+            <tr><td class="pname">quantity</td><td class="ptype">number, ≥ 1</td><td><span class="req">required</span></td></tr>
+          </table>
+          <div class="code-row two">
+            <div>
+              <div class="code-label">Response <span class="status-chip">200</span></div>
+              <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"cart"</span>: { <span class="c">...</span> } }</pre>
+            </div>
+            <div>
+              <div class="errors"><ul>
+                <li><code class="code">404</code> Cart item not found</li>
+                <li><code class="code">400</code> Only N item(s) left in stock</li>
+              </ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="endpoint" id="cart-remove">
+        <div class="endpoint-head">
+          <span class="method m-DELETE">DELETE</span><span class="path">/api/cart/items/:itemId</span>
+          <span class="badge b-private">Private</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Remove a single line item from the cart.</p>
+          <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"cart"</span>: { <span class="c">...</span> } }</pre>
+        </div>
+      </div>
+
+      <div class="endpoint" id="cart-clear">
+        <div class="endpoint-head">
+          <span class="method m-DELETE">DELETE</span><span class="path">/api/cart</span>
+          <span class="badge b-private">Private</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Empty the entire cart and remove any applied coupon.</p>
+          <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"cart"</span>: { <span class="k">"items"</span>: [] } }</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WISHLIST ================= -->
+    <section class="group" data-group="wishlist">
+      <div class="group-head"><h2>Wishlist</h2><span class="group-count">3 endpoints</span></div>
+      <p class="group-desc">A simple saved-for-later list, separate from the cart. Every route requires login.</p>
+
+      <div class="endpoint" id="wish-get">
+        <div class="endpoint-head">
+          <span class="method m-GET">GET</span><span class="path">/api/wishlist</span>
+          <span class="badge b-private">Private</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Get the wishlist with full product details populated (inactive products are filtered out automatically).</p>
+          <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"wishlist"</span>: { <span class="k">"products"</span>: [ { <span class="c">...product</span> } ] } }</pre>
+        </div>
+      </div>
+
+      <div class="endpoint" id="wish-add">
+        <div class="endpoint-head">
+          <span class="method m-POST">POST</span><span class="path">/api/wishlist/:productId</span>
+          <span class="badge b-private">Private</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Add a product to the wishlist.</p>
+          <div class="subhead">Path parameters</div>
+          <table class="params">
+            <tr><th>Param</th><th>Type</th><th>Description</th></tr>
+            <tr><td class="pname">productId</td><td class="ptype">string</td><td>Product's Mongo <code>_id</code></td></tr>
+          </table>
+          <div class="code-row two">
+            <div>
+              <div class="code-label">Response <span class="status-chip">201</span></div>
+              <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"wishlist"</span>: { <span class="c">...</span> } }</pre>
+            </div>
+            <div>
+              <div class="errors"><ul>
+                <li><code class="code">404</code> Product not found</li>
+                <li><code class="code">400</code> Already in your wishlist</li>
+              </ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="endpoint" id="wish-remove">
+        <div class="endpoint-head">
+          <span class="method m-DELETE">DELETE</span><span class="path">/api/wishlist/:productId</span>
+          <span class="badge b-private">Private</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Remove a product from the wishlist.</p>
+          <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"wishlist"</span>: { <span class="c">...</span> } }</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COUPONS ================= -->
+    <section class="group" data-group="coupons">
+      <div class="group-head"><h2>Coupons</h2><span class="group-count">7 endpoints</span></div>
+      <p class="group-desc">Admins create discount codes; shoppers apply them to their own cart at checkout time. A coupon can be percentage- or fixed-amount based, with optional minimum purchase, expiry, and usage limits.</p>
+
+      <div class="endpoint" id="coup-apply">
+        <div class="endpoint-head">
+          <span class="method m-POST">POST</span><span class="path">/api/coupons/apply</span>
+          <span class="badge b-private">Private</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Validate a coupon code against the logged-in user's current cart and attach it if valid. The cart's <code>discountAmount</code>/<code>total</code> update immediately.</p>
+          <div class="subhead">Request body</div>
+          <table class="params">
+            <tr><th>Field</th><th>Type</th><th>Required</th></tr>
+            <tr><td class="pname">code</td><td class="ptype">string</td><td><span class="req">required</span></td></tr>
+          </table>
+          <div class="code-row two">
+            <div>
+              <div class="code-label">Body <span class="status-chip">example</span></div>
+              <pre>{ <span class="k">"code"</span>: <span class="s">"WELCOME10"</span> }</pre>
+            </div>
+            <div>
+              <div class="code-label">Response <span class="status-chip">200</span></div>
+              <pre>{
+  <span class="k">"success"</span>: <span class="n">true</span>,
+  <span class="k">"message"</span>: <span class="s">"Coupon \"WELCOME10\" applied successfully"</span>,
+  <span class="k">"cart"</span>: { <span class="c">... subtotal, discountAmount, total updated</span> }
+}</pre>
+            </div>
+          </div>
+          <div class="errors"><ul>
+            <li><code class="code">404</code> Invalid coupon code</li>
+            <li><code class="code">400</code> Your cart is empty</li>
+            <li><code class="code">400</code> Coupon expired / below minimum purchase / usage limit reached / already used by you</li>
+          </ul></div>
+        </div>
+      </div>
+
+      <div class="endpoint" id="coup-remove">
+        <div class="endpoint-head">
+          <span class="method m-DELETE">DELETE</span><span class="path">/api/coupons/apply</span>
+          <span class="badge b-private">Private</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Remove whatever coupon is currently applied to the cart.</p>
+          <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"message"</span>: <span class="s">"Coupon removed"</span>, <span class="k">"cart"</span>: { <span class="c">...</span> } }</pre>
+        </div>
+      </div>
+
+      <div class="endpoint" id="coup-list">
+        <div class="endpoint-head">
+          <span class="method m-GET">GET</span><span class="path">/api/coupons</span>
+          <span class="badge b-admin">Admin only</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">List every coupon (active or not) — for the admin coupons table.</p>
+          <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"count"</span>: <span class="n">2</span>, <span class="k">"coupons"</span>: [ { <span class="c">...</span> } ] }</pre>
+        </div>
+      </div>
+
+      <div class="endpoint" id="coup-create">
+        <div class="endpoint-head">
+          <span class="method m-POST">POST</span><span class="path">/api/coupons</span>
+          <span class="badge b-admin">Admin only</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Create a new discount coupon.</p>
+          <div class="subhead">Request body</div>
+          <table class="params">
+            <tr><th>Field</th><th>Type</th><th>Required</th></tr>
+            <tr><td class="pname">code</td><td class="ptype">string</td><td><span class="req">required</span> — stored uppercase, must be unique</td></tr>
+            <tr><td class="pname">discountType</td><td class="ptype">enum</td><td><span class="req">required</span> — <code>percentage</code> or <code>fixed</code></td></tr>
+            <tr><td class="pname">discountValue</td><td class="ptype">number</td><td><span class="req">required</span></td></tr>
+            <tr><td class="pname">expiryDate</td><td class="ptype">date (ISO string)</td><td><span class="req">required</span></td></tr>
+            <tr><td class="pname">description</td><td class="ptype">string</td><td><span class="opt">optional</span></td></tr>
+            <tr><td class="pname">maxDiscountAmount</td><td class="ptype">number</td><td><span class="opt">optional</span> — caps a percentage discount</td></tr>
+            <tr><td class="pname">minPurchaseAmount</td><td class="ptype">number</td><td><span class="opt">optional</span>, default 0</td></tr>
+            <tr><td class="pname">usageLimit</td><td class="ptype">number</td><td><span class="opt">optional</span> — total redemptions allowed; omit for unlimited</td></tr>
+            <tr><td class="pname">perUserLimit</td><td class="ptype">number</td><td><span class="opt">optional</span>, default 1</td></tr>
+          </table>
+          <div class="code-row two">
+            <div>
+              <div class="code-label">Body <span class="status-chip">example</span></div>
+              <pre>{
+  <span class="k">"code"</span>: <span class="s">"WELCOME10"</span>,
+  <span class="k">"description"</span>: <span class="s">"10% off for new customers"</span>,
+  <span class="k">"discountType"</span>: <span class="s">"percentage"</span>,
+  <span class="k">"discountValue"</span>: <span class="n">10</span>,
+  <span class="k">"maxDiscountAmount"</span>: <span class="n">300</span>,
+  <span class="k">"minPurchaseAmount"</span>: <span class="n">500</span>,
+  <span class="k">"expiryDate"</span>: <span class="s">"2026-12-31T00:00:00.000Z"</span>,
+  <span class="k">"usageLimit"</span>: <span class="n">500</span>,
+  <span class="k">"perUserLimit"</span>: <span class="n">1</span>
+}</pre>
+            </div>
+            <div>
+              <div class="code-label">Response <span class="status-chip">201</span></div>
+              <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"coupon"</span>: { <span class="c">...</span> } }</pre>
+              <div class="errors"><ul>
+                <li><code class="code">400</code> Missing code, discountType, discountValue or expiryDate</li>
+                <li><code class="code">400</code> A coupon with this code already exists</li>
+              </ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="endpoint" id="coup-get">
+        <div class="endpoint-head">
+          <span class="method m-GET">GET</span><span class="path">/api/coupons/:id</span>
+          <span class="badge b-admin">Admin only</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Get a single coupon by ID.</p>
+          <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"coupon"</span>: { <span class="c">...</span> } }</pre>
+        </div>
+      </div>
+
+      <div class="endpoint" id="coup-update">
+        <div class="endpoint-head">
+          <span class="method m-PUT">PUT</span><span class="path">/api/coupons/:id</span>
+          <span class="badge b-admin">Admin only</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Update any subset of a coupon's fields (same fields as Create, plus <code>isActive</code> to enable/disable it without deleting).</p>
+          <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"coupon"</span>: { <span class="c">...</span> } }</pre>
+        </div>
+      </div>
+
+      <div class="endpoint" id="coup-delete">
+        <div class="endpoint-head">
+          <span class="method m-DELETE">DELETE</span><span class="path">/api/coupons/:id</span>
+          <span class="badge b-admin">Admin only</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Permanently delete a coupon.</p>
+          <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"message"</span>: <span class="s">"Coupon deleted"</span> }</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ORDERS ================= -->
+    <section class="group" data-group="orders">
+      <div class="group-head"><h2>Orders</h2><span class="group-count">6 endpoints</span></div>
+      <p class="group-desc">Checkout turns the current cart into an order, re-validates stock, decrements it, records (mock) payment, and empties the cart. Every route requires login; the "all orders" and "update status" routes are admin-only.</p>
+
+      <div class="note"><b>Order totals formula:</b> <code>itemsPrice</code> (cart subtotal) → minus <code>discountAmount</code> (from any applied coupon) → plus flat <code>shippingPrice</code> (₹79, free above ₹999) → plus <code>taxPrice</code> (5% of the post-discount amount) → <code>totalPrice</code>.</div>
+
+      <div class="endpoint" id="ord-create">
+        <div class="endpoint-head">
+          <span class="method m-POST">POST</span><span class="path">/api/orders</span>
+          <span class="badge b-private">Private</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Checkout: converts the logged-in user's cart into an order. Re-checks stock for every item, runs the mock payment processor, decrements variant stock, records coupon usage (if any), then empties the cart.</p>
+          <div class="subhead">Request body</div>
+          <table class="params">
+            <tr><th>Field</th><th>Type</th><th>Required</th></tr>
+            <tr><td class="pname">shippingAddress</td><td class="ptype">object</td><td><span class="req">required</span> — <code>{ fullName, phone, addressLine1, addressLine2?, city, state, postalCode, country }</code></td></tr>
+            <tr><td class="pname">paymentMethod</td><td class="ptype">enum</td><td><span class="req">required</span> — <code>MockCard</code> · <code>MockUPI</code> · <code>CashOnDelivery</code></td></tr>
+          </table>
+          <div class="code-row two">
+            <div>
+              <div class="code-label">Body <span class="status-chip">example</span></div>
+              <pre>{
+  <span class="k">"shippingAddress"</span>: {
+    <span class="k">"fullName"</span>: <span class="s">"Priya Sharma"</span>,
+    <span class="k">"phone"</span>: <span class="s">"9876543210"</span>,
+    <span class="k">"addressLine1"</span>: <span class="s">"221B Model Town"</span>,
+    <span class="k">"city"</span>: <span class="s">"Jalandhar"</span>,
+    <span class="k">"state"</span>: <span class="s">"Punjab"</span>,
+    <span class="k">"postalCode"</span>: <span class="s">"144001"</span>,
+    <span class="k">"country"</span>: <span class="s">"India"</span>
+  },
+  <span class="k">"paymentMethod"</span>: <span class="s">"MockUPI"</span>
+}</pre>
+            </div>
+            <div>
+              <div class="code-label">Response <span class="status-chip">201</span></div>
+              <pre>{
+  <span class="k">"success"</span>: <span class="n">true</span>,
+  <span class="k">"order"</span>: {
+    <span class="k">"_id"</span>: <span class="s">"66d4..."</span>,
+    <span class="k">"orderItems"</span>: [ { <span class="c">...</span> } ],
+    <span class="k">"paymentInfo"</span>: {
+      <span class="k">"method"</span>: <span class="s">"MockUPI"</span>,
+      <span class="k">"status"</span>: <span class="s">"Paid"</span>,
+      <span class="k">"transactionId"</span>: <span class="s">"MOCK-9F3A1B..."</span>,
+      <span class="k">"paidAt"</span>: <span class="s">"2026-08-13T09:00:00.000Z"</span>
+    },
+    <span class="k">"itemsPrice"</span>: <span class="n">4798</span>,
+    <span class="k">"discountAmount"</span>: <span class="n">0</span>,
+    <span class="k">"shippingPrice"</span>: <span class="n">0</span>,
+    <span class="k">"taxPrice"</span>: <span class="n">240</span>,
+    <span class="k">"totalPrice"</span>: <span class="n">5038</span>,
+    <span class="k">"orderStatus"</span>: <span class="s">"Pending"</span>
+  }
+}</pre>
+            </div>
+          </div>
+          <div class="errors"><ul>
+            <li><code class="code">400</code> Missing shippingAddress or paymentMethod</li>
+            <li><code class="code">400</code> Cart is empty</li>
+            <li><code class="code">400</code> Item no longer available / insufficient stock</li>
+          </ul></div>
+        </div>
+      </div>
+
+      <div class="endpoint" id="ord-mine">
+        <div class="endpoint-head">
+          <span class="method m-GET">GET</span><span class="path">/api/orders/my-orders</span>
+          <span class="badge b-private">Private</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Order history for the logged-in user, most recent first.</p>
+          <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"count"</span>: <span class="n">3</span>, <span class="k">"orders"</span>: [ { <span class="c">...</span> } ] }</pre>
+        </div>
+      </div>
+
+      <div class="endpoint" id="ord-get">
+        <div class="endpoint-head">
+          <span class="method m-GET">GET</span><span class="path">/api/orders/:id</span>
+          <span class="badge b-private">Private</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Full order detail. Only the order's owner or an admin may view it.</p>
+          <div class="errors"><ul>
+            <li><code class="code">403</code> Not authorized to view this order</li>
+            <li><code class="code">404</code> Order not found</li>
+          </ul></div>
+        </div>
+      </div>
+
+      <div class="endpoint" id="ord-cancel">
+        <div class="endpoint-head">
+          <span class="method m-PUT">PUT</span><span class="path">/api/orders/:id/cancel</span>
+          <span class="badge b-private">Private</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Cancel an order — only while it's still <code>Pending</code> or <code>Processing</code>. Restocks all items and refunds a mock-paid order.</p>
+          <div class="subhead">Request body</div>
+          <table class="params">
+            <tr><th>Field</th><th>Type</th><th>Required</th></tr>
+            <tr><td class="pname">reason</td><td class="ptype">string</td><td><span class="opt">optional</span></td></tr>
+          </table>
+          <div class="code-row two">
+            <div>
+              <div class="code-label">Response <span class="status-chip">200</span></div>
+              <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"message"</span>: <span class="s">"Order cancelled"</span>, <span class="k">"order"</span>: { <span class="c">...</span> } }</pre>
+            </div>
+            <div>
+              <div class="errors"><ul>
+                <li><code class="code">400</code> Order cannot be cancelled once it's Shipped/Delivered</li>
+                <li><code class="code">403</code> Not authorized to cancel this order</li>
+              </ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="endpoint" id="ord-all">
+        <div class="endpoint-head">
+          <span class="method m-GET">GET</span><span class="path">/api/orders</span>
+          <span class="badge b-admin">Admin only</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">List every order in the store, with the customer populated — for the admin orders table.</p>
+          <div class="subhead">Query parameters (all optional)</div>
+          <table class="params">
+            <tr><th>Param</th><th>Type</th><th>Notes</th></tr>
+            <tr><td class="pname">status</td><td class="ptype">string</td><td>Filter by <code>Pending</code>/<code>Processing</code>/<code>Shipped</code>/<code>Delivered</code>/<code>Cancelled</code></td></tr>
+            <tr><td class="pname">page</td><td class="ptype">number</td><td>Default 1</td></tr>
+            <tr><td class="pname">limit</td><td class="ptype">number</td><td>Default 20, max 100</td></tr>
+          </table>
+          <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"count"</span>: <span class="n">20</span>, <span class="k">"total"</span>: <span class="n">57</span>, <span class="k">"page"</span>: <span class="n">1</span>, <span class="k">"pages"</span>: <span class="n">3</span>, <span class="k">"orders"</span>: [ { <span class="c">...</span> } ] }</pre>
+        </div>
+      </div>
+
+      <div class="endpoint" id="ord-status">
+        <div class="endpoint-head">
+          <span class="method m-PUT">PUT</span><span class="path">/api/orders/:id/status</span>
+          <span class="badge b-admin">Admin only</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Move an order through its lifecycle. Marking it <code>Delivered</code> auto-settles a Cash-on-Delivery payment. Marking it <code>Cancelled</code> restocks the items.</p>
+          <div class="subhead">Request body</div>
+          <table class="params">
+            <tr><th>Field</th><th>Type</th><th>Required</th></tr>
+            <tr><td class="pname">status</td><td class="ptype">enum</td><td><span class="req">required</span> — Pending/Processing/Shipped/Delivered/Cancelled</td></tr>
+            <tr><td class="pname">note</td><td class="ptype">string</td><td><span class="opt">optional</span> — recorded in <code>statusHistory</code></td></tr>
+          </table>
+          <div class="code-row two">
+            <div>
+              <div class="code-label">Body <span class="status-chip">example</span></div>
+              <pre>{ <span class="k">"status"</span>: <span class="s">"Shipped"</span>, <span class="k">"note"</span>: <span class="s">"Dispatched via BlueDart"</span> }</pre>
+            </div>
+            <div>
+              <div class="code-label">Response <span class="status-chip">200</span></div>
+              <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"order"</span>: { <span class="c">...</span> } }</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ADMIN ================= -->
+    <section class="group" data-group="admin">
+      <div class="group-head"><h2>Admin</h2><span class="group-count">5 endpoints</span></div>
+      <p class="group-desc">Dashboard stats and user account management. Every route here requires <code>role: "admin"</code>.</p>
+
+      <div class="endpoint" id="admin-dash">
+        <div class="endpoint-head">
+          <span class="method m-GET">GET</span><span class="path">/api/admin/dashboard</span>
+          <span class="badge b-admin">Admin only</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Summary numbers for an admin homepage: totals, pending orders, revenue from paid orders, and products running low on stock (≤5 units).</p>
+          <pre>{
+  <span class="k">"success"</span>: <span class="n">true</span>,
+  <span class="k">"stats"</span>: {
+    <span class="k">"totalUsers"</span>: <span class="n">128</span>,
+    <span class="k">"totalProducts"</span>: <span class="n">42</span>,
+    <span class="k">"totalOrders"</span>: <span class="n">57</span>,
+    <span class="k">"pendingOrders"</span>: <span class="n">6</span>,
+    <span class="k">"totalRevenue"</span>: <span class="n">184320</span>,
+    <span class="k">"lowStockProducts"</span>: [
+      { <span class="k">"_id"</span>: <span class="s">"66b2..."</span>, <span class="k">"name"</span>: <span class="s">"Leather Chelsea Boots"</span>, <span class="k">"totalStock"</span>: <span class="n">4</span> }
+    ]
+  }
+}</pre>
+        </div>
+      </div>
+
+      <div class="endpoint" id="admin-users">
+        <div class="endpoint-head">
+          <span class="method m-GET">GET</span><span class="path">/api/admin/users</span>
+          <span class="badge b-admin">Admin only</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">List every registered user.</p>
+          <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"count"</span>: <span class="n">128</span>, <span class="k">"users"</span>: [ { <span class="c">...</span> } ] }</pre>
+        </div>
+      </div>
+
+      <div class="endpoint" id="admin-user-get">
+        <div class="endpoint-head">
+          <span class="method m-GET">GET</span><span class="path">/api/admin/users/:id</span>
+          <span class="badge b-admin">Admin only</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Get one user's full record.</p>
+          <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"user"</span>: { <span class="c">...</span> } }</pre>
+        </div>
+      </div>
+
+      <div class="endpoint" id="admin-user-update">
+        <div class="endpoint-head">
+          <span class="method m-PUT">PUT</span><span class="path">/api/admin/users/:id</span>
+          <span class="badge b-admin">Admin only</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Promote/demote a user's role, or activate/deactivate their account.</p>
+          <div class="subhead">Request body</div>
+          <table class="params">
+            <tr><th>Field</th><th>Type</th><th>Required</th></tr>
+            <tr><td class="pname">role</td><td class="ptype">enum</td><td><span class="opt">optional</span> — <code>user</code> or <code>admin</code></td></tr>
+            <tr><td class="pname">isActive</td><td class="ptype">boolean</td><td><span class="opt">optional</span></td></tr>
+          </table>
+          <div class="code-row two">
+            <div>
+              <div class="code-label">Response <span class="status-chip">200</span></div>
+              <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"user"</span>: { <span class="c">...</span> } }</pre>
+            </div>
+            <div>
+              <div class="errors"><ul><li><code class="code">400</code> You cannot revoke your own admin role</li></ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="endpoint" id="admin-user-delete">
+        <div class="endpoint-head">
+          <span class="method m-DELETE">DELETE</span><span class="path">/api/admin/users/:id</span>
+          <span class="badge b-admin">Admin only</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Delete a user account.</p>
+          <div class="code-row two">
+            <div>
+              <div class="code-label">Response <span class="status-chip">200</span></div>
+              <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"message"</span>: <span class="s">"User deleted"</span> }</pre>
+            </div>
+            <div>
+              <div class="errors"><ul><li><code class="code">400</code> You cannot delete your own account</li></ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HEALTH ================= -->
+    <section class="group" data-group="health">
+      <div class="group-head"><h2>Misc</h2><span class="group-count">1 endpoint</span></div>
+
+      <div class="endpoint" id="health">
+        <div class="endpoint-head">
+          <span class="method m-GET">GET</span><span class="path">/api/health</span>
+          <span class="badge b-public">Public</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="summary">Simple liveness check — useful to confirm the server and env vars are wired up correctly before testing anything else.</p>
+          <pre>{ <span class="k">"success"</span>: <span class="n">true</span>, <span class="k">"message"</span>: <span class="s">"API is running"</span>, <span class="k">"timestamp"</span>: <span class="s">"2026-08-13T09:00:00.000Z"</span> }</pre>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Apparel Store API Reference — generated for the React frontend practice project. Base URL and mock-payment behavior are configurable in <code>server.js</code> / <code>controllers/orderController.js</code>.
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  // Sidebar text filter
+  const filterInput = document.getElementById('navFilter');
+  const groups = document.querySelectorAll('.sidebar .nav-group');
+  filterInput.addEventListener('input', () => {
+    const q = filterInput.value.trim().toLowerCase();
+    groups.forEach(group => {
+      let anyVisible = false;
+      const links = group.querySelectorAll('.nav-link');
+      links.forEach(link => {
+        const match = link.textContent.toLowerCase().includes(q);
+        link.style.display = match ? 'flex' : 'none';
+        if (match) anyVisible = true;
+      });
+      const title = group.querySelector('.nav-group-title');
+      if (title) title.style.display = (anyVisible || q === '') ? 'block' : 'none';
+    });
+  });
+
+  // Active link highlighting on scroll
+  const links = document.querySelectorAll('.nav-link[data-target]');
+  const targets = Array.from(links).map(l => document.getElementById(l.dataset.target)).filter(Boolean);
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const id = entry.target.id;
+      const link = document.querySelector('.nav-link[data-target="' + id + '"]');
+      if (!link) return;
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+
+  targets.forEach(t => observer.observe(t));
+</script>
+</body>
+</html>
