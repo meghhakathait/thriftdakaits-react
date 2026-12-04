@@ -14,25 +14,37 @@ import Cart from "./buyer/pages/Cart";
 import MyAccount from "./buyer/pages/MyAccount";
 import Login from "./buyer/auth/Login";
 import Register from "./buyer/auth/Register";
-import Men from "./buyer/pages/men";
 
 import AdminDashboard from "./admin/pages/AdminDashboard";
 import AddProducts from "./admin/pages/AddProducts";
 import ManageProducts from "./admin/pages/ManageProducts";
 import AdminLogin from "./admin/auth/AdminLogin";
+import ProtectedRoute from "./buyer/auth/ProtectedRoute";
+import Men from "./buyer/pages/men";
 
 function AppRouter() {
   return (
     <Routes>
-      <Route path="/" element={<Home />}></Route>
+      {/* <Route path="/" element={<Home />}></Route> */}
 
-      <Route path="/admin" element={<AdminLayout />}>
-        <Route index element={<AdminLogin />}></Route>
+      {/* Public Admin Login */}
+      <Route path="/admin/login"  element={<AdminLogin />}></Route>
+
+      {/* Protected Admin Routes */}
+      <Route
+        path="/admin"
+        element={
+          <ProtectedRoute role="admin">
+            <AdminLayout />
+          </ProtectedRoute>
+        }
+      >
         <Route path="/admin/dashboard" element={<AdminDashboard />}></Route>
         <Route path="/admin/add" element={<AddProducts />}></Route>
         <Route path="/admin/manage" element={<ManageProducts />}></Route>
       </Route>
 
+      {/* Public Buyer Storefront (Navbar visible everywhere) */}
       <Route path="/" element={<BuyerLayout />}>
         <Route index element={<Home />}></Route>
         <Route path="/shop" element={<Shop />}></Route>
@@ -40,11 +52,35 @@ function AppRouter() {
         <Route path="/new" element={<NewArrivals />}></Route>
         <Route path="/about" element={<AboutUs />}></Route>
         <Route path="/contact" element={<Contact />}></Route>
-        <Route path="/wishlist" element={<Wishlist />}></Route>
-        <Route path="/cart" element={<Cart />}></Route>
         <Route path="/login" element={<Login />}></Route>
-        <Route path="/register" element={<Register />}></Route>
-        <Route path="/account" element={<MyAccount />}></Route>
+        <Route path="/register" element={<Login />}></Route>
+
+        {/* Protected Buyer Routes (Login required) */}
+
+        <Route
+          path="/wishlist"
+          element={
+            <ProtectedRoute role="user">
+              <Wishlist />
+            </ProtectedRoute>
+          }
+        ></Route>
+        <Route
+          path="/cart"
+          element={
+            <ProtectedRoute role="user">
+              <Cart />
+            </ProtectedRoute>
+          }
+        ></Route>
+        <Route
+          path="/account"
+          element={
+            <ProtectedRoute role="user">
+              <MyAccount />
+            </ProtectedRoute>
+          }
+        ></Route>
       </Route>
       <Route path="*" element={<PageNotFound />}></Route>
     </Routes>

@@ -1,6 +1,8 @@
 import React from "react";
 import Container from "./Container";
-import CustomNavLink from "./CustomNavLink";
+import CustomNavLink from "../../../buyer/components/layout/CustomNavLink";
+
+
 
 
 function Navbar() {

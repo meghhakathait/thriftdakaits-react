@@ -1,8 +1,7 @@
-import React, { useState } from "react";
-import CustomInput from "../../buyer/components/form/CustomInput";
-
+import { useState } from "react";
 import Button from "../../buyer/components/form/Button";
 import { Eye, EyeOff } from "lucide-react";
+import CustomInput from "../../buyer/components/form/CustomInput";
 
 const AdminLogin = () => {
   const [formData, setFormData] = useState(null);

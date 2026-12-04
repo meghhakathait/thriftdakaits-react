@@ -1,8 +1,5 @@
-import React from "react";
-import Navbar from "../buyer/components/Navbar";
-
 import { Outlet } from "react-router";
-import Container from "../buyer/components/Container";
+import Navbar from "../buyer/components/layout/Navbar";
 
 function BuyerLayout() {
   return (

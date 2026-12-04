@@ -8,7 +8,7 @@ function CustomNavLink({ to, children, icon }) {
       <NavLink
         end
         className={({ isActive }) =>
-          `py-3 px-3 flex items-center gap-1.5 ${isActive ? "font-extrabold text-black" : "font-bold text-mauve-600 relative"}`
+          `px-3 flex items-center gap-1.5 ${isActive ? "font-extrabold  text-black" : "font-bold text-mauve-600 relative"}`
         }
         to={to}
       >

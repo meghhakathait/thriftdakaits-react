@@ -1,10 +1,7 @@
-import React from "react";
-import H1 from "./common/H1";
-
 const Products = ({ products }) => {
   return (
         <div className="w-screen justify-items-center mt-7">
-          <H1>Men Collection</H1>
+          <h1 className="font-extrabold text-5xl mb-9">Men Collection</h1>
           <div className="grid grid-cols-4 gap-2">
             {products.map((product) => (
               <div className="  border  p-4 w-70 h-120 " key={product.id}>

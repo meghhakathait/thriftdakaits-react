@@ -16,8 +16,6 @@ const Men = () => {
   getProducts();
 
   return (
-
-    
     <div>
       <Products products={products} />
     </div>

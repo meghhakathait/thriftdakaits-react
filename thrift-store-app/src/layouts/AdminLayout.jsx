@@ -1,7 +1,5 @@
-import React from "react";
-import Navbar from "../admin/components/Navbar";
-import Container from "../admin/components/Container";
 import { Outlet } from "react-router";
+import Navbar from "../admin/components/layout/Navbar";
 
 function AdminLayout() {
   return (
