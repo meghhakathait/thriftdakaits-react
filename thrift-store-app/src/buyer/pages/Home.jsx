@@ -40,13 +40,13 @@ function Home() {
         />
 
         <div className="absolute inset-0 w-full  bg-black/40 p-18 flex flex-col items-start justify-center   ">
-          <h1 className="font-extrabold text-6xl mb-9 text-amber-500">
+          <h1 className="font-extrabold text-6xl mb-9 text-[#DCE3D5]  ">
             Flat 20% Off on First Order
           </h1>
-          <h3 className="font-semibold text-4xl mb-9  text-white">
+          <h3 className="font-semibold text-4xl mb-9  text-[#daf3c9]">
             Give Clothes A Second Chance
           </h3>
-          <h5 className="font-medium text-2xl mb-9 text-yellow-300">
+          <h5 className="font-medium text-2xl mb-9 text-[#ced48f] ">
             Premium thrift finds starting at affordable prices.
           </h5>
           <Button>SHOP NOW</Button>
@@ -60,11 +60,11 @@ function Home() {
             alt="home"
             className="object-cover object-[5%_95%] h-screen w-full"
           />
-          <div className="absolute inset-0 bg-black/40 border flex flex-col items-center justify-center gap-1 ">
-            <h1 className="font-extrabold text-6xl mb-9 text-white">
+          <div className="absolute inset-0 bg-black/50 border flex flex-col items-center justify-center gap-1 ">
+            <h1 className="font-extrabold text-6xl mb-9 text-[#DCE3D5]">
               Men's Fashion
             </h1>
-            <p className="font-medium text-xl mb-9 text-white">
+            <p className="font-medium text-xl mb-9 text-[#DCE3D5]">
               Premium thrift picks for everyday style.
             </p>
             <Button>SHOP NOW</Button>
@@ -77,11 +77,11 @@ function Home() {
             alt="home"
             className="object-cover object-[5%_95%] h-screen w-full"
           />
-          <div className="absolute inset-0 bg-black/40 border flex flex-col items-center justify-center gap-1 ">
-            <h1 className="font-extrabold text-6xl mb-9 text-white">
+          <div className="absolute inset-0 bg-black/50 border flex flex-col items-center justify-center gap-1 ">
+            <h1 className="font-extrabold text-6xl mb-9 text-[#DCE3D5]">
               Women's Fashion
             </h1>
-            <p className="font-medium text-xl mb-9 text-white">
+            <p className="font-medium text-xl mb-9 text-[#DCE3D5]">
               Chic, bold & sustainable looks.
             </p>
             <Button>SHOP NOW</Button>
@@ -89,29 +89,31 @@ function Home() {
         </div>
       </div>
 
-      <div className=" w-full min-h-screen border border-amber-400 flex flex-col items-center my-25 font-dm">
-        <h1 className="font-extrabold text-6xl mb-9 text-black">
+      <div className=" w-full min-h-screen border  border-amber-400 flex flex-col items-center my-25 font-dm">
+        <h1 className="font-extrabold text-6xl mb-9 text-[#45513D]">
           Fresh Thrift Finds
         </h1>
         <div className="w-[35rem] h-100 border border-amber-400">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Dignissimos itaque similique natus, culpa placeat voluptates dolorum laudantium architecto odit deleniti. Assumenda, ullam ex.
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Dignissimos
+          itaque similique natus, culpa placeat voluptates dolorum laudantium
+          architecto odit deleniti. Assumenda, ullam ex.
           {/* <NewArrivals products={products} /> */}
         </div>
       </div>
 
-      <div className=" w-full min-h-120 flex flex-col items-center my-20 font-dm">
-        <h1 className="font-extrabold text-6xl mb-9 text-black">
+      <div className=" w-full min-h-150 flex flex-col items-center my-20 font-dm ">
+        <h1 className="font-extrabold text-6xl mb-9 text-[#45513D]">
           Why Thrift With Us
         </h1>
-        <div className="grid grid-cols-5 w-full  gap-10 my-15 px-30 min-h-60">
-          <div className="relative bg-yellow-50 rounded shadow-xl/20">
+        <div className="grid grid-cols-5 w-full  gap-10 my-15 px-30 min-h-60 ">
+          <div className="relative bg-yellow-50 rounded shadow-xl/20 text-[#45513D]">
             <img
               src={f1}
               alt="home"
               className=" object-scale-down w-full z-20"
             />
             <div className=" absolute inset-0 border border-yellow-200 flex items-end justify-center rounded-sm ">
-              <h1 className="font-extrabold text-xl mb-9  text-cyan-950">
+              <h1 className="font-extrabold text-xl mb-9  text-[#45513D]">
                 Free Shipping
               </h1>
             </div>
@@ -124,7 +126,7 @@ function Home() {
               className=" object-scale-down w-full z-20"
             />
             <div className=" absolute inset-0 border border-yellow-200 flex items-end justify-center rounded-sm ">
-              <h1 className="font-extrabold text-xl mb-9  text-cyan-950">
+              <h1 className="font-extrabold text-xl mb-9  text-[#45513D]">
                 Order Now
               </h1>
             </div>
@@ -137,7 +139,7 @@ function Home() {
               className=" object-scale-down w-full z-20"
             />
             <div className=" absolute inset-0 border border-yellow-200 flex items-end justify-center rounded-sm ">
-              <h1 className="font-extrabold text-xl mb-9  text-cyan-950">
+              <h1 className="font-extrabold text-xl mb-9  text-[#45513D]">
                 Save Money
               </h1>
             </div>
@@ -150,7 +152,7 @@ function Home() {
               className=" object-scale-down w-full z-20"
             />
             <div className=" absolute inset-0 border border-yellow-200 flex items-end justify-center rounded-sm ">
-              <h1 className="font-extrabold text-xl mb-9  text-cyan-950">
+              <h1 className="font-extrabold text-xl mb-9  text-[#45513D]">
                 Happy Sell
               </h1>
             </div>
@@ -163,7 +165,7 @@ function Home() {
               className=" object-scale-down w-full z-20"
             />
             <div className=" absolute inset-0 border border-yellow-200 flex items-end justify-center rounded-sm ">
-              <h1 className="font-extrabold text-xl mb-9  text-cyan-950">
+              <h1 className="font-extrabold text-xl mb-9  text-[#45513D]">
                 24/7 Support
               </h1>
             </div>
@@ -184,23 +186,23 @@ function Home() {
               <h5 className="font-light text-gray-400 text-2xl">
                 DENIM COLLECTION
               </h5>
-              <h1 className="font-semibold text-8xl">The casual selection.</h1>
-              <p className="font-light text-gray-400 text-2xl">
+              <h1 className="font-semibold text-8xl text-[#45513D]">The casual selection.</h1>
+              <p className="font-light text-[#68695D] text-2xl">
                 Experience premium craftsmanship with our carefully designed
                 denim collection — where comfort meets sophistication.
               </p>
               <div className="flex gap-1.5">
-                <h1 className="font-bold text-3xl">Shop Collection</h1>
+                <h1 className="font-bold text-3xl text-[#45513D]">Shop Collection</h1>
                 <DynamicIcon name="move-right" className="m-2" />
               </div>
             </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-3 max-w-340 mb-40 gap-3 font-dm">
+        <div className="grid grid-cols-3 max-w-340 mb-40 gap-3 font-dm ">
           <div className="relative bg-yellow-50 rounded shadow-xl/20 ">
             <img src={cap} alt="home" className="  min-h-120 object-cover" />
-            <div className=" absolute inset-0 flex items-end justify-center rounded-sm text-white py-6">
+            <div className=" absolute inset-0 flex items-end justify-center rounded-sm text-[#f2f7cf] py-6">
               <h1 className="text-6xl px-3">Caps</h1>
               <DynamicIcon name="move-right" size={40} />
             </div>
@@ -212,14 +214,14 @@ function Home() {
               alt="home"
               className="w-full h-120 object-cover"
             />
-            <div className=" absolute inset-0 flex items-end justify-center rounded-sm text-white py-6">
+            <div className=" absolute inset-0 flex items-end justify-center rounded-sm text-[#f2f7cf] py-6">
               <h1 className="text-6xl px-3">Hoodie</h1>
               <DynamicIcon name="move-right" size={40} />
             </div>
           </div>
           <div className="relative bg-yellow-50 rounded shadow-xl/20 ">
             <img src={tshirt} alt="home" className="min-h-120 object-cover" />
-            <div className=" absolute inset-0 flex items-end justify-center rounded-sm text-white py-6">
+            <div className=" absolute inset-0 flex items-end justify-center rounded-sm text-[#f2f7cf] py-6">
               <h1 className="text-6xl px-3 ">T-shirts</h1>
               <DynamicIcon name="move-right" size={40} />
             </div>
@@ -234,7 +236,7 @@ function Home() {
           className="w-full max-h-160 object-cover object-[75%_5%]  rounded-4xl"
         />
         <div className="absolute inset-0 bg-black/40 w-full min-h-160 rounded-4xl  flex items-center justify-center p-20 mb-30 ">
-          <div className=" bg-amber-100 max-w-170 min-h-60 rounded-xl flex flex-col items-center justify-center gap-5">
+          <div className=" bg-[#e5f1d7] max-w-170 min-h-60 rounded-xl flex flex-col items-center justify-center gap-5">
             <h1 className="font-mono text-2xl">Fashion with a Second Life</h1>
             <p className="text-md font-mono text-center">
               Every purchase reduces fashion waste and promotes conscious
@@ -245,13 +247,13 @@ function Home() {
         </div>
       </div>
 
-      <hr className=" border-0 border-t-4 border-dotted border-gray-200" />
+      <hr className=" border-0 border-t-4 border-dotted border-gray-300" />
       <div className=" w-full min-h-120 rounded-4xl flex items-center justify-evenly p-20 gap-20 ">
         <div className="flex  flex-col gap-4">
-          <h1 className="font-extrabold text-6xl text-cyan-700">
+          <h1 className="font-extrabold text-6xl text-[#45513D]">
             Join the Thrift Club
           </h1>
-          <p className="font-medium text-xl text-gray-400">
+          <p className="font-medium text-xl text-[#7d9170]">
             Be the first to know about fresh drops, exclusive deals & limited
             pieces.
           </p>
@@ -269,17 +271,17 @@ function Home() {
               placeholder="Your Email Address"
               className="min-w-40 h-10 outline-none border border-mauve-500 px-8 py-6"
             />
-            <button className="min-w-20 min-h-10 outline-none border border-mauve-500 px-5 bg-white">
-              <DynamicIcon name="send" size={30} className=" bg-white" />
+            <button className="min-w-20 min-h-10 outline-none border border-mauve-500 px-5 bg-[#F5F3EA]">
+              <DynamicIcon name="send" size={30} className=" bg-[#F5F3EA]" />
             </button>
           </div>
         </div>
 
         <div className="max-w-140 grid grid-cols-2 gap-14 text-xl">
-          <div className="flex flex-col gap-5 ">
+          <div className="flex flex-col gap-5 text-[#636b07]">
             <div className="flex flex-col gap-1.5 ">
               <h1 className="font-bold text-2xl">Store Location:</h1>
-              <p className="text-gray-400">
+              <p className="text-gray-400 ">
                 First Floor, 154/1, Saraswati Vihar, Dhakoli, Zirakpur, Punjab
                 160104
               </p>
@@ -296,7 +298,7 @@ function Home() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-5 text-[#636b07]">
             <div>
               <h1 className="font-bold text-2xl">Work Hours:</h1>
               <p className="text-gray-400">
@@ -315,7 +317,7 @@ function Home() {
         </div>
       </div>
 
-      <footer className="w-full bg-yellow-300/20">
+      <footer className="w-full bg-[#45513D] text-white">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           {/* Footer columns */}
           <div className="grid grid-cols-5 gap-10">

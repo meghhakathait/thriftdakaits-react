@@ -23,7 +23,6 @@ export const AuthProvider = ({ children }) => {
   const userStatus = async () => {
     try {
       const response = await api.get("/auth/me");
-      console.log(response.data);
       const userData = response?.data?.user ?? null;
       setUser(response.data.user);
       if (userData) {
@@ -66,16 +65,16 @@ export const AuthProvider = ({ children }) => {
   const logout = async () => {
     isLoggingOut.current = true;
     try {
-    await api.post("/auth/logout");
-  } catch (error) {
-    console.log(error);
-  } finally {
-    localStorage.removeItem("tsuser");
-    localStorage.removeItem("tstoken");
-    setUser(null);
-    navigate("/");
-  }
-}
+      await api.post("/auth/logout");
+    } catch (error) {
+      console.log(error);
+    } finally {
+      localStorage.removeItem("tsuser");
+      localStorage.removeItem("tstoken");
+      setUser(null);
+      navigate("/");
+    }
+  };
 
   return (
     <AuthContext.Provider value={{ user, login, register, logout }}>

@@ -6,6 +6,7 @@ import BuyerLayout from "./layouts/BuyerLayout";
 import PageNotFound from "./PageNotFound";
 
 import Shop from "./buyer/pages/Shop";
+import Men from "./buyer/pages/men";
 import NewArrivals from "./buyer/pages/NewArrivals";
 import AboutUs from "./buyer/pages/AboutUs";
 import Contact from "./buyer/pages/Contact";
@@ -13,14 +14,19 @@ import Wishlist from "./buyer/pages/Wishlist";
 import Cart from "./buyer/pages/Cart";
 import MyAccount from "./buyer/pages/MyAccount";
 import Login from "./buyer/auth/Login";
-import Register from "./buyer/auth/Register";
 
-import AdminDashboard from "./admin/pages/AdminDashboard";
-import AddProducts from "./admin/pages/AddProducts";
-import ManageProducts from "./admin/pages/ManageProducts";
-import AdminLogin from "./admin/auth/AdminLogin";
 import ProtectedRoute from "./buyer/auth/ProtectedRoute";
-import Men from "./buyer/pages/men";
+import AdminDashboard from "./admin/pages/AdminDashboard";
+import AdminLogin from "./admin/auth/AdminLogin";
+import Orders from "./admin/pages/Orders";
+import Products from "./admin/pages/Products";
+import AddProduct from "./admin/pages/AddProduct";
+import Customers from "./admin/pages/Customers";
+import Categories from "./admin/pages/Categories";
+import Reviews from "./admin/pages/Reviews";
+import Settings from "./admin/pages/Settings";
+import AdminProfile from "./admin/pages/AdminProfile";
+import Notifications from "./admin/pages/Notifications";
 
 function AppRouter() {
   return (
@@ -28,7 +34,7 @@ function AppRouter() {
       {/* <Route path="/" element={<Home />}></Route> */}
 
       {/* Public Admin Login */}
-      <Route path="/admin/login"  element={<AdminLogin />}></Route>
+      <Route path="/admin/login" element={<AdminLogin />}></Route>
 
       {/* Protected Admin Routes */}
       <Route
@@ -39,9 +45,16 @@ function AppRouter() {
           </ProtectedRoute>
         }
       >
-        <Route path="/admin/dashboard" element={<AdminDashboard />}></Route>
-        <Route path="/admin/add" element={<AddProducts />}></Route>
-        <Route path="/admin/manage" element={<ManageProducts />}></Route>
+        <Route path="/admin" element={<AdminDashboard />}></Route>
+        <Route path="/admin/products" element={<Products />}></Route>
+        <Route path="/admin/add-product" element={<AddProduct />}></Route>
+        <Route path="/admin/orders" element={<Orders />}></Route>
+        <Route path="/admin/customers" element={<Customers />}></Route>
+        <Route path="/admin/categories" element={<Categories />}></Route>
+        <Route path="/admin/reviews" element={<Reviews />}></Route>
+        <Route path="/admin/settings" element={<Settings />}></Route>
+        <Route path="/admin/notifications" element={<Notifications />}></Route>
+        <Route path="/admin/account" element={<AdminProfile />}></Route>
       </Route>
 
       {/* Public Buyer Storefront (Navbar visible everywhere) */}
@@ -56,7 +69,6 @@ function AppRouter() {
         <Route path="/register" element={<Login />}></Route>
 
         {/* Protected Buyer Routes (Login required) */}
-
         <Route
           path="/wishlist"
           element={
