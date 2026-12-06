@@ -2,17 +2,17 @@ import React from "react";
 import { NavLink } from "react-router";
 import { DynamicIcon } from "lucide-react/dynamic";
 
-function CustomNavLink({ to, children, icon }) {
+function CustomNavLink({ to, children, icon, className = "" }) {
   return (
     <>
       <NavLink
         end
         className={({ isActive }) =>
-          `py-3 px-3 ${isActive ? "text-black" : "text-black"}`
+          ` px-3 flex  items-center gap-1.5 ${isActive ? "font-extrabold  text-black" : "font-bold text-mauve-600 relative"} ${className}`
         }
         to={to}
       >
-        <DynamicIcon name={icon} />
+        {icon && <DynamicIcon name={icon} />}
         {children}
       </NavLink>
     </>
